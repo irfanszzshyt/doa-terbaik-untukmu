@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💗</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ffd1dc, #fff0f5);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255,255,255,0.85);
+            padding: 35px 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(255,105,150,0.2);
+            animation: muncul 1.2s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes muncul {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart {
+            font-size: 55px;
+            animation: detak 1.5s infinite;
+        }
+
+        @keyframes detak {
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #e75480;
+            margin: 15px 0;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            color: #a65b75;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .message {
+            color: #75505e;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            background: #f47c9b;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e75480;
+            transform: scale(1.05);
+        }
+
+        #surprise {
+            display: none;
+            margin-top: 22px;
+            color: #d94f79;
+            line-height: 1.8;
+            font-size: 15px;
+            animation: muncul 1s ease;
+        }
+
+        .footer {
+            margin-top: 25px;
+            color: #c08095;
+            font-size: 12px;
+        }
+
+        .floating {
+            position: absolute;
+            bottom: -30px;
+            font-size: 20px;
+            animation: naik 7s linear infinite;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        @keyframes naik {
+            from {
+                transform: translateY(0);
+                opacity: 0;
+            }
+            20% { opacity: 0.7; }
+            to {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">💗</div>
+
+        <h1>For You</h1>
+
+        <p class="subtitle">
+            A little message, just for you ♡
+        </p>
+
+        <div class="message">
+            Haii, seseorang yang selalu aku doakan.
+
+            <br><br>
+
+            Semoga kamu selalu diberikan kebahagiaan
+            dalam setiap langkahmu, selalu dikelilingi
+            hal-hal baik, dan tidak pernah kekurangan
+            alasan untuk tersenyum.
+
+            <br><br>
+
+            Semoga kamu selalu diberikan kesehatan,
+            kekuatan, serta kemudahan dalam menjalani
+            setiap aktivitasmu.
+
+            <br><br>
+
+            Dan untuk ujianmu, semoga semua usaha
+            dan kerja keras yang sudah kamu lakukan
+            mendapatkan hasil terbaik. Semoga nilainya
+            memuaskan dan sesuai dengan harapanmu.
+
+        </div>
+
+        <button onclick="bukaPesan()">
+            Klik untuk pesan spesial 💌
+        </button>
+
+        <div id="surprise">
+            Jangan lupa bahagia, jangan lupa istirahat,
+            dan jangan terlalu keras pada diri sendiri.
+
+            <br><br>
+
+            Aku selalu berharap hal-hal baik datang
+            kepadamu. Semangat terus, yaa!
+
+            <br><br>
+
+            <b>You deserve all the good things in life. ♡</b>
+        </div>
+
+        <div class="footer">
+            Made with love ♡
+        </div>
+
+    </div>
+
+    <script>
+        function bukaPesan() {
+            const pesan = document.getElementById("surprise");
+
+            if (pesan.style.display === "block") {
+                pesan.style.display = "none";
+            } else {
+                pesan.style.display = "block";
+            }
+        }
+
+        // Animasi hati melayang
+        function buatHati() {
+            const hati = document.createElement("div");
+
+            hati.classList.add("floating");
+            hati.innerHTML = "💗";
+
+            hati.style.left = Math.random() * 100 + "vw";
+            hati.style.animationDuration =
+                (Math.random() * 4 + 5) + "s";
+
+            document.body.appendChild(hati);
+
+            setTimeout(() => {
+                hati.remove();
+            }, 9000);
+        }
+
+        setInterval(buatHati, 700);
+    </script>
+
+</body>
+</html>
